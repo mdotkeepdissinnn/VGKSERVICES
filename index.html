@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VGK Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+:root{--accent:#ff1a1a;--accent-hover:#ff3333;--accent-glow:rgba(255,26,26,0.25);--bg:#0d0f14;--bg2:#111318;--bg3:#161a22;--card:#161b24;--card-border:#1e2530;--nav-bg:rgba(13,15,20,0.92);--text:#f0f2f5;--text-muted:#8a93a6;--text-dim:#5a6275;--star:#f5a623;--radius:10px;--radius-sm:6px;--font:'Inter',sans-serif;--transition:0.2s ease;}
+[data-theme="light"]{--bg:#f4f6fb;--bg2:#eaedf4;--bg3:#fff;--card:#fff;--card-border:#dde2ec;--nav-bg:rgba(244,246,251,0.95);--text:#0d0f14;--text-muted:#4a5568;--text-dim:#8a93a6;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--nav-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--card-border);}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:32px;}
+.nav-logo{display:flex;align-items:center;gap:10px;flex-shrink:0;cursor:pointer;}
+.logo-img{width:30px;height:30px;object-fit:contain;border-radius:4px;}
+.logo-text{font-weight:700;font-size:15px;letter-spacing:-0.02em;}
+.nav-links{display:flex;list-style:none;gap:4px;margin-left:auto;}
+.nav-links a{padding:6px 14px;border-radius:var(--radius-sm);font-size:14px;color:var(--text-muted);transition:color var(--transition);cursor:pointer;}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--card);}
+.nav-actions{display:flex;align-items:center;gap:8px;}
+.icon-btn{background:none;border:none;cursor:pointer;color:var(--text-muted);width:36px;height:36px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;transition:background var(--transition),color var(--transition);}
+.icon-btn:hover{background:var(--card);color:var(--text);}
+.nav-login{font-size:14px;font-weight:500;color:var(--text);padding:6px 14px;border-radius:var(--radius-sm);transition:background var(--transition);}
+.nav-login:hover{background:var(--card);}
+.cart-btn{position:relative;}
+.cart-count{position:absolute;top:2px;right:2px;background:var(--accent);color:#fff;font-size:9px;font-weight:700;width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;margin-left:auto;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;}
+.search-bar{display:none;padding:10px 24px;border-top:1px solid var(--card-border);gap:8px;}
+.search-bar.open{display:flex;}
+.search-bar input{flex:1;background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius-sm);padding:8px 14px;color:var(--text);font-size:14px;font-family:var(--font);outline:none;}
+.search-bar input:focus{border-color:var(--accent);}
+.search-bar button{background:var(--accent);color:#fff;border:none;border-radius:var(--radius-sm);padding:8px 16px;font-size:14px;font-weight:500;cursor:pointer;}
+/* VIEWS */
+.view{display:none;}.view.active{display:block;}
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:80px 24px 60px;}
+#starsCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(230,53,53,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(230,53,53,0.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;}
+.grid-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(230,53,53,0.08) 0%,transparent 70%);}
+.hero-content{position:relative;z-index:1;max-width:640px;}
+.hero-trusted{color:var(--accent);font-size:13px;font-weight:500;margin-bottom:16px;}
+.hero-title{font-size:clamp(48px,8vw,80px);font-weight:800;letter-spacing:-0.03em;line-height:1;margin-bottom:20px;}
+.hero-sub{color:var(--text-muted);font-size:16px;margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto;}
+.hero-buttons{display:flex;gap:12px;justify-content:center;margin-bottom:40px;}
+.btn{padding:11px 28px;border-radius:var(--radius-sm);font-size:14px;font-weight:600;cursor:pointer;transition:all var(--transition);border:none;display:inline-flex;align-items:center;gap:8px;}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 0 20px var(--accent-glow);}
+.btn-primary:hover{background:var(--accent-hover);transform:translateY(-1px);}
+.btn-ghost{background:transparent;color:var(--text-muted);border:1px solid var(--card-border);}
+.btn-ghost:hover{color:var(--text);border-color:var(--text-dim);background:var(--card);}
+.hero-secure{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--text-muted);font-size:13px;}
+.badge{width:24px;height:24px;border-radius:5px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.badge-v{background:var(--accent);color:#fff;}.badge-l{background:#6c5ce7;color:#fff;}
+/* CONTAINER & SECTIONS */
+.container{max-width:1100px;margin:0 auto;padding:0 24px;}
+.section-title{font-size:clamp(26px,4vw,38px);font-weight:700;letter-spacing:-0.02em;text-align:center;margin-bottom:10px;}
+.section-sub{text-align:center;color:var(--text-muted);font-size:15px;margin-bottom:48px;}
+.section-label{text-align:center;font-size:13px;font-weight:500;display:block;margin-bottom:12px;}
+.accent{color:var(--accent);}
+/* PRODUCTS */
+.products-section{padding:80px 0;background:var(--bg2);border-top:1px solid var(--card-border);}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;}
+.product-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);overflow:hidden;transition:transform var(--transition),box-shadow var(--transition);cursor:pointer;}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,0,0,0.3);border-color:var(--accent);}
+.product-img{position:relative;height:200px;}
+.product-real-img{width:100%;height:100%;object-fit:cover;display:block;}
+.product-tag{position:absolute;top:10px;right:10px;background:var(--accent);color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:4px;}
+.product-info{padding:16px;}
+.product-name{font-size:15px;font-weight:600;margin-bottom:10px;}
+.product-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;}
+.stock{font-weight:600;}.delivery{color:var(--text-muted);}
+.price{margin-left:auto;font-weight:700;font-size:13px;color:var(--accent);}
+/* HOW IT WORKS */
+.how-section{padding:80px 0;}
+.steps{display:flex;flex-direction:column;max-width:540px;margin:0 auto;}
+.step{display:flex;align-items:flex-start;gap:20px;}
+.step-num{width:36px;height:36px;border-radius:50%;border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:var(--accent);flex-shrink:0;}
+.step-text h4{font-size:15px;font-weight:600;margin-bottom:4px;}
+.step-text p{color:var(--text-muted);font-size:14px;}
+.step-line{width:2px;height:32px;background:var(--card-border);margin-left:17px;}
+/* WHY / FEATURES */
+.why-section{padding:80px 0;background:var(--bg2);border-top:1px solid var(--card-border);}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-bottom:40px;}
+.feature-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:24px 20px;transition:border-color var(--transition);}
+.feature-card:hover{border-color:var(--accent);}
+.feature-icon{width:40px;height:40px;background:var(--accent-glow);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;color:var(--accent);margin-bottom:14px;}
+.feature-card h4{font-size:14px;font-weight:600;margin-bottom:8px;}
+.feature-card p{color:var(--text-muted);font-size:13px;line-height:1.5;}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--card-border);border-radius:var(--radius);overflow:hidden;}
+.stat-card{display:flex;flex-direction:column;align-items:center;padding:32px 20px;background:var(--card);border-right:1px solid var(--card-border);}
+.stat-card:last-child{border-right:none;}
+.stat-num{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-0.02em;}
+.stat-label{color:var(--text-muted);font-size:13px;margin-top:4px;}
+/* REVIEWS */
+.reviews-section{padding:80px 0;border-top:1px solid var(--card-border);}
+.reviews-summary{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:40px;}
+.stars{color:var(--star);font-size:18px;}.stars-sm{color:var(--star);font-size:13px;}
+.rating-num{font-weight:700;font-size:16px;}.rating-count{color:var(--text-muted);font-size:14px;}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-bottom:32px;}
+.review-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:16px;transition:border-color var(--transition);}
+.review-card:hover{border-color:var(--accent);}
+.review-header{display:flex;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap;}
+.verified{color:#2ecc71;font-size:11px;font-weight:600;}
+.review-date{color:var(--text-dim);font-size:11px;margin-left:auto;}
+.review-text{font-size:13px;color:var(--text);margin-bottom:10px;}
+.review-product{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted);}
+.product-dot{width:8px;height:8px;border-radius:2px;background:var(--accent);display:inline-block;}
+.reviews-more{text-align:center;}
+.underline-accent{position:relative;display:inline-block;}
+.underline-accent::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--accent);border-radius:1px;}
+/* FAQ */
+.faq-section{padding:80px 0;background:var(--bg2);border-top:1px solid var(--card-border);}
+.faq-list{max-width:680px;margin:40px auto 0;display:flex;flex-direction:column;gap:10px;}
+.faq-item{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);overflow:hidden;}
+.faq-question{width:100%;background:none;border:none;color:var(--text);padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;font-weight:500;font-family:var(--font);cursor:pointer;text-align:left;transition:color var(--transition);}
+.faq-question:hover{color:var(--accent);}
+.faq-icon{flex-shrink:0;transition:transform 0.25s ease;}
+.faq-question[aria-expanded="true"] .faq-icon{transform:rotate(180deg);}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.3s ease;}
+.faq-answer.open{max-height:200px;padding:0 20px 18px;}
+.faq-answer p{color:var(--text-muted);font-size:14px;line-height:1.6;}
+/* FOOTER */
+.footer{border-top:1px solid var(--card-border);padding:40px 0 30px;}
+.footer-top{display:flex;align-items:center;gap:20px;margin-bottom:24px;flex-wrap:wrap;}
+.footer-brand{display:flex;align-items:center;gap:10px;}
+.footer-desc{color:var(--text-muted);font-size:13px;}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--text-dim);border-top:1px solid var(--card-border);padding-top:20px;}
+.footer-links{display:flex;gap:16px;}
+.footer-links a{color:var(--text-muted);transition:color var(--transition);}
+.footer-links a:hover{color:var(--accent);}
+/* CARD ANIMATION */
+@keyframes cardPop{0%{transform:scale(1);}40%{transform:scale(0.95);}70%{transform:scale(1.03);}100%{transform:scale(1);}}
+.product-card.clicking{animation:cardPop 0.35s ease forwards;border-color:var(--accent)!important;box-shadow:0 0 24px var(--accent-glow)!important;}
+/* BREADCRUMB */
+.breadcrumb-bar{padding:80px 0 0;background:var(--bg);}
+.breadcrumb{display:flex;align-items:center;gap:8px;padding:16px 0;font-size:13px;color:var(--text-muted);}
+.breadcrumb span,.breadcrumb a{color:var(--text-muted);cursor:pointer;}
+.breadcrumb a:hover{color:var(--accent);}
+.bc-sep{color:var(--text-dim);}.bc-current{color:var(--text);}
+/* PRODUCT PAGE */
+.product-page{padding:24px 0 80px;}
+.product-page-title{font-size:clamp(28px,5vw,42px);font-weight:800;letter-spacing:-0.03em;margin-bottom:32px;}
+.product-layout{display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:start;}
+.product-left{display:flex;flex-direction:column;}
+.product-main-img{border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--card-border);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;}
+.product-main-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.tabs{display:flex;border-bottom:1px solid var(--card-border);margin-top:28px;margin-bottom:24px;}
+.tab-btn{background:none;border:none;border-bottom:2px solid transparent;color:var(--text-muted);font-size:14px;font-weight:500;font-family:var(--font);padding:10px 20px;cursor:pointer;transition:color 0.2s,border-color 0.2s;margin-bottom:-1px;}
+.tab-btn:hover{color:var(--text);}
+.tab-btn.active{color:var(--text);border-bottom-color:var(--accent);}
+.tab-content h3{font-size:18px;font-weight:700;margin-bottom:14px;}
+.tab-content p{color:var(--text-muted);font-size:14px;line-height:1.7;}
+.tab-content.hidden{display:none;}
+.desc-subtitle{font-size:15px;font-weight:700;margin-bottom:14px;color:var(--text);}
+.game-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.game-list li{display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:1.5;background:var(--card);border:1px solid var(--card-border);border-radius:8px;padding:10px 14px;transition:border-color 0.2s;}
+.game-list li:hover{border-color:var(--accent);}
+.game-check{font-size:14px;flex-shrink:0;margin-top:1px;}
+.game-list strong{color:var(--text);font-weight:600;margin-right:6px;}
+.game-ban{color:var(--text-muted);font-size:12px;}
+.feature-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.feature-list li{color:var(--text-muted);font-size:14px;}
+.review-list{display:flex;flex-direction:column;gap:12px;}
+/* PURCHASE BOX */
+.product-right{position:sticky;top:80px;}
+.purchase-box{background:var(--card);border:1px solid var(--card-border);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:18px;}
+.product-tag-inline{background:var(--accent);color:#fff;font-size:12px;font-weight:600;padding:4px 12px;border-radius:20px;display:inline-block;}
+.purchase-price-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+.purchase-price{font-size:32px;font-weight:800;letter-spacing:-0.02em;}
+.purchase-stock{color:var(--accent);font-size:13px;font-weight:600;}
+.variant-label{font-size:13px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;}
+.variants{display:flex;flex-direction:column;gap:8px;}
+.variant-option{cursor:pointer;display:block;}
+.variant-option input{display:none;}
+.variant-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border:1px solid var(--card-border);border-radius:8px;transition:border-color 0.2s,background 0.2s;}
+.variant-option:hover .variant-inner{border-color:var(--accent);}
+.variant-option.selected .variant-inner{border-color:var(--accent);background:var(--accent-glow);}
+.variant-name{display:block;font-size:14px;font-weight:600;}
+.variant-stock{font-size:11px;margin-top:2px;display:block;}
+.variant-price{font-size:14px;font-weight:700;}
+.qty-row{display:flex;align-items:center;justify-content:space-between;}
+.qty-label{font-size:14px;font-weight:500;}
+.qty-control{display:flex;align-items:center;border:1px solid var(--card-border);border-radius:8px;overflow:hidden;}
+.qty-btn{background:none;border:none;color:var(--text);width:36px;height:36px;font-size:18px;cursor:pointer;transition:background 0.2s;font-family:var(--font);}
+.qty-btn:hover{background:var(--bg3);}
+.qty-val{min-width:36px;text-align:center;font-size:14px;font-weight:600;border-left:1px solid var(--card-border);border-right:1px solid var(--card-border);height:36px;display:flex;align-items:center;justify-content:center;}
+.purchase-btns{display:flex;gap:10px;}
+.purchase-add,.purchase-now{flex:1;justify-content:center;}
+/* PAGE TRANSITION */
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.view.active{animation:fadeIn 0.3s ease;}
+/* RESPONSIVE */
+@media(max-width:860px){.product-layout{grid-template-columns:1fr;}.product-right{position:static;}}
+@media(max-width:768px){.nav-links{display:none;}.nav-actions .nav-login{display:none;}.hamburger{display:flex;}.nav-links.open{display:flex;flex-direction:column;position:absolute;top:60px;left:0;right:0;background:var(--nav-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--card-border);padding:12px 24px 20px;gap:4px;}.stats-grid{grid-template-columns:1fr;}.stat-card{border-right:none;border-bottom:1px solid var(--card-border);}.stat-card:last-child{border-bottom:none;}.features-grid{grid-template-columns:1fr 1fr;}.reviews-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:480px){.features-grid{grid-template-columns:1fr;}.reviews-grid{grid-template-columns:1fr;}.hero-buttons{flex-direction:column;align-items:center;}.products-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR (shared) -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo" onclick="showView('home')">
+        <img src="https://cdn.corenexis.com/f/lGQd3SGQ2DQ.png" alt="VGK Logo" class="logo-img" />
+        <span class="logo-text">VGK Services</span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a onclick="showView('home')" id="nav-home" class="active">Home</a></li>
+        <li><a onclick="showView('home');scrollToSection('products')" id="nav-products">Products</a></li>
+        <li><a onclick="showView('home');scrollToSection('reviews')" id="nav-reviews">Reviews</a></li>
+        <li><a onclick="showView('home');scrollToSection('faq')" id="nav-faq">FAQ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchBtn">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <button class="icon-btn" id="themeBtn">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </button>
+        <a href="https://dsc.gg/vgkk" target="_blank" class="icon-btn" aria-label="Discord">
+          <img src="https://cdn.corenexis.com/f/og9WpUzd4lJ.png" alt="Discord" style="width:20px;height:20px;object-fit:contain;" />
+        </a>
+        <a class="nav-login" href="#">Log in</a>
+        <button class="icon-btn cart-btn">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count">0</span>
+        </button>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+    <div class="search-bar" id="searchBar">
+      <input type="text" placeholder="Search products..." />
+      <button>Search</button>
+    </div>
+  </nav>
+
+  <!-- ========================================================
+       VIEW: HOME
+       ======================================================== -->
+  <div class="view active" id="view-home">
+
+    <section class="hero" id="home">
+      <canvas id="starsCanvas"></canvas>
+      <div class="grid-bg"></div>
+      <div class="hero-content">
+        <p class="hero-trusted">Trusted by 149 customers</p>
+        <h1 class="hero-title">VGK Services</h1>
+        <p class="hero-sub">VGK Services delivers digital products the moment your payment clears.</p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary" onclick="scrollToSection('products')">products</button>
+          <button class="btn btn-ghost" onclick="scrollToSection('reviews')">reviews</button>
+        </div>
+        <div class="hero-secure">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Secure checkout</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="products-section" id="products">
+      <div class="container">
+        <h2 class="section-title">Our <span class="accent">products</span></h2>
+        <p class="section-sub">Instant delivery after payment, every time.</p>
+        <div class="products-grid">
+          <div class="product-card" onclick="cardClick(this,'perm')">
+            <div class="product-img">
+              <img src="https://cdn.corenexis.com/f/t3T4UPNZ3FS.png" alt="Perm Spoofer" class="product-real-img" />
+              <span class="product-tag">#1 Spoofer</span>
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">Perm Spoofer</h3>
+              <div class="product-meta">
+                <span class="stock accent">18 in stock</span>
+                <span class="delivery">Instant delivery</span>
+                <span class="price">$14.99 – $24.99</span>
+              </div>
+            </div>
+          </div>
+          <div class="product-card" onclick="cardClick(this,'emulator')">
+            <div class="product-img">
+              <img src="https://cdn.corenexis.com/f/Md7RbDSHk0v.png" alt="Emulator" class="product-real-img" />
+              <span class="product-tag">#1 Emulator</span>
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">Emulator</h3>
+              <div class="product-meta">
+                <span class="stock accent">28 in stock</span>
+                <span class="delivery">Instant delivery</span>
+                <span class="price">$19.99 – $59.99</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-section">
+      <div class="container">
+        <p class="section-label accent">How it works</p>
+        <h2 class="section-title">From checkout to inbox in <span class="accent">seconds</span></h2>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div class="step-text"><h4>Pick your product</h4><p>Browse the catalog and choose what you need.</p></div></div>
+          <div class="step-line"></div>
+          <div class="step"><div class="step-num">2</div><div class="step-text"><h4>Pay securely</h4><p>Check out with any of our supported payment methods.</p></div></div>
+          <div class="step-line"></div>
+          <div class="step"><div class="step-num">3</div><div class="step-text"><h4>Instant delivery</h4><p>Your order arrives automatically the moment payment clears.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="why-section">
+      <div class="container">
+        <h2 class="section-title">Why buy from us</h2>
+        <div class="features-grid">
+          <div class="feature-card"><div class="feature-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><h4>Instant delivery</h4><p>Your order is delivered automatically the moment payment is confirmed.</p></div>
+          <div class="feature-card"><div class="feature-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h4>Secure payments</h4><p>Every payment method is processed over encrypted connections.</p></div>
+          <div class="feature-card"><div class="feature-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h4>Real support</h4><p>Open a ticket any time — a human reads every message.</p></div>
+          <div class="feature-card"><div class="feature-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><h4>Verified reviews</h4><p>Ratings come from completed orders only, never bots.</p></div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><span class="stat-num">175</span><span class="stat-label">Products sold</span></div>
+          <div class="stat-card"><span class="stat-num">149</span><span class="stat-label">Customers</span></div>
+          <div class="stat-card"><span class="stat-num">4.93</span><span class="stat-label">Average rating</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews-section" id="reviews">
+      <div class="container">
+        <h2 class="section-title">What customers <span class="underline-accent">say</span></h2>
+        <div class="reviews-summary">
+          <span class="stars">★★★★★</span><span class="rating-num">4.93</span><span class="rating-count">· 150 reviews</span>
+        </div>
+        <div class="reviews-grid">
+          <div class="review-card"><div class="review-header"><span class="stars-sm">★★★★★</span><span class="verified">✔ Verified</span><span class="review-date">Aug 07, 2026</span></div><p class="review-text">Automatic feedback after lifetime.</p><div class="review-product"><span class="product-dot"></span> Perm Spoofer (Lifetime)</div></div>
+          <div class="review-card"><div class="review-header"><span class="stars-sm">★★★★★</span><span class="verified">✔ Verified</span><span class="review-date">Aug 07, 2026</span></div><p class="review-text">Automatic feedback after lifetime.</p><div class="review-product"><span class="product-dot"></span> Emulator (30 Days)</div></div>
+          <div class="review-card"><div class="review-header"><span class="stars-sm">★★★★★</span><span class="verified">✔ Verified</span><span class="review-date">Aug 07, 2026</span></div><p class="review-text">Automatic feedback after lifetime.</p><div class="review-product"><span class="product-dot"></span> Perm Spoofer (One Time)</div></div>
+          <div class="review-card"><div class="review-header"><span class="stars-sm">★★★★★</span><span class="verified">✔ Verified</span><span class="review-date">Aug 06, 2026</span></div><p class="review-text">Automatic feedback after 7 days.</p><div class="review-product"><span class="product-dot"></span> Emulator (Lifetime)</div></div>
+          <div class="review-card"><div class="review-header"><span class="stars-sm">★★★★★</span><span class="verified">✔ Verified</span><span class="review-date">Aug 06, 2026</span></div><p class="review-text">Automatic feedback after 1 days.</p><div class="review-product"><span class="product-dot"></span> Emulator (30 Days)</div></div>
+          <div class="review-card"><div class="review-header"><span class="stars-sm">★★★★★</span><span class="verified">✔ Verified</span><span class="review-date">Aug 05, 2026</span></div><p class="review-text">Automatic feedback after lifetime.</p><div class="review-product"><span class="product-dot"></span> Emulator (7 Days)</div></div>
+          <div class="review-card"><div class="review-header"><span class="stars-sm">★★★★★</span><span class="verified">✔ Verified</span><span class="review-date">Aug 05, 2026</span></div><p class="review-text">Automatic feedback after 7 days.</p><div class="review-product"><span class="product-dot"></span> Perm Spoofer (Lifetime)</div></div>
+          <div class="review-card"><div class="review-header"><span class="stars-sm">★★★★★</span><span class="verified">✔ Verified</span><span class="review-date">Aug 04, 2026</span></div><p class="review-text">Automatic feedback after 1 days.</p><div class="review-product"><span class="product-dot"></span> Emulator (7 Days)</div></div>
+        </div>
+        <div class="reviews-more"><button class="btn btn-ghost">Load more reviews</button></div>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <h2 class="section-title">Frequently asked <span class="accent">questions</span></h2>
+        <div class="faq-list">
+          <div class="faq-item"><button class="faq-question" aria-expanded="false">How fast is delivery?<svg class="faq-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-answer"><p>Delivery is instant — your order is sent automatically the moment your payment is confirmed.</p></div></div>
+          <div class="faq-item"><button class="faq-question" aria-expanded="false">What payment methods do you accept?<svg class="faq-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-answer"><p>We accept all major payment methods including credit/debit cards, crypto, and other secure options.</p></div></div>
+          <div class="faq-item"><button class="faq-question" aria-expanded="false">Can I get a refund?<svg class="faq-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-answer"><p>Due to the digital nature of our products, refunds are handled on a case-by-case basis. Open a support ticket and we'll review your request.</p></div></div>
+          <div class="faq-item"><button class="faq-question" aria-expanded="false">How do I contact support?<svg class="faq-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-answer"><p>You can open a ticket directly on this site. Our support team reads every message and responds as fast as possible.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-top"><div class="footer-brand"><img src="https://cdn.corenexis.com/f/lGQd3SGQ2DQ.png" alt="VGK Logo" class="logo-img" /><span class="logo-text">VGK Services</span></div><p class="footer-desc">VGK Services delivers digital products the moment your payment clears.</p></div>
+        <div class="footer-bottom"><span>© 2026 VGK Services. All rights reserved.</span><div class="footer-links"><a href="#">Terms</a><a href="#">Privacy</a></div></div>
+      </div>
+    </footer>
+
+  </div><!-- end view-home -->
+
+  <!-- ========================================================
+       VIEW: PERM SPOOFER
+       ======================================================== -->
+  <div class="view" id="view-perm">
+    <div class="breadcrumb-bar"><div class="container"><nav class="breadcrumb"><a onclick="showView('home')">Home</a><span class="bc-sep">›</span><a onclick="showView('home');scrollToSection('products')">Products</a><span class="bc-sep">›</span><span class="bc-current">Perm Spoofer</span></nav></div></div>
+    <main class="product-page"><div class="container">
+      <h1 class="product-page-title">Perm Spoofer</h1>
+      <div class="product-layout">
+        <div class="product-left">
+          <div class="product-main-img"><img src="https://cdn.corenexis.com/f/t3T4UPNZ3FS.png" alt="Perm Spoofer" /></div>
+          <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab(this,'perm-description')">Description</button>
+            <button class="tab-btn" onclick="switchTab(this,'perm-reviews')">Reviews</button>
+          </div>
+          <div class="tab-content" id="perm-description">
+            <h3>About VGK Perm Spoofer</h3>
+            <p>VGK Perm Spoofer — Permanent Hardware ID Spoofer. Remove permanent hardware bans instantly. Works on all major games and anti-cheat systems.</p>
+            <br/>
+            <h4 class="desc-subtitle">🛠️ Tested &amp; Working On</h4>
+            <ul class="game-list">
+              <li><span class="game-check">✅</span><strong>Fortnite</strong><span class="game-ban">🔨 Battle Bus Kick &amp; Official Tournaments</span></li>
+              <li><span class="game-check">✅</span><strong>Valorant</strong><span class="game-ban">🔨 Van 152 Ban Code &amp; Fixes Val 5 Ban Code</span></li>
+              <li><span class="game-check">✅</span><strong>Call of Duty</strong><span class="game-ban">🔨 You have been permanently banned from playing on the Call of Duty... Servers</span></li>
+              <li><span class="game-check">✅</span><strong>Apex Legends</strong><span class="game-ban">🔨 Client Game: Banned</span></li>
+              <li><span class="game-check">✅</span><strong>Rainbow Six Siege</strong><span class="game-ban">🔨 You have been permanently banned from the Rainbow Six Siege servers...</span></li>
+              <li><span class="game-check">✅</span><strong>FiveM</strong><span class="game-ban">🔨 Connection Error: CFX/Globally Banned</span></li>
+              <li><span class="game-check">✅</span><strong>Overwatch</strong><span class="game-ban">🔨 Unauthorized Program</span></li>
+              <li><span class="game-check">✅</span><strong>Rust</strong><span class="game-ban">🔨 Permanently Banned Behalf Game Developer</span></li>
+              <li><span class="game-check">✅</span><strong>League of Legends</strong><span class="game-ban">🔨 Permanently banned for the use of prohibited third-party software</span></li>
+              <li><span class="game-check">✅</span><strong>Dead By Daylight</strong><span class="game-ban">🔨 Error Code 10: You have been kicked out from the server...</span></li>
+              <li><span class="game-check">✅</span><strong>DayZ</strong><span class="game-ban">🔨 You Were Kicked Off The Game</span></li>
+              <li><span class="game-check">✅</span><strong>Forza Horizon</strong><span class="game-ban">🔨 You Have Been Permanently Banned</span></li>
+              <li><span class="game-check">✅</span><strong>Sea of Thieves</strong><span class="game-ban">🔨 You Are Permanently Banned</span></li>
+              <li><span class="game-check">✅</span><strong>War Frame</strong><span class="game-ban">🔨 You Have Been Suspended</span></li>
+              <li><span class="game-check">✅</span><strong>Pub G</strong><span class="game-ban">🔨 You can not play on this device anymore</span></li>
+              <li><span class="game-check">✅</span><strong>GTA V</strong><span class="game-ban">🔨 Banned From GTA Online</span></li>
+              <li><span class="game-check">✅</span><strong>ROBLOX</strong><span class="game-ban">🔨 You Were Banned From This Experience</span></li>
+            </ul>
+          </div>
+          <div class="tab-content hidden" id="perm-reviews">
+            <div class="review-list">
+              <div class="review-card"><div class="review-header"><span class="stars-sm">★★★★★</span><span class="verified">✔ Verified</span><span class="review-date">Aug 07, 2026</span></div><p class="review-text">Automatic feedback after 7 days.</p><div class="review-product"><span class="product-dot"></span> Perm Spoofer (Lifetime)</div></div>
+              <div class="review-card"><div class="review-header"><span class="stars-sm">★★★★★</span><span class="verified">✔ Verified</span><span class="review-date">Aug 06, 2026</span></div><p class="review-text">Automatic feedback after 7 days.</p><div class="review-product"><span class="product-dot"></span> Perm Spoofer (One Time)</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="product-right">
+          <div class="purchase-box">
+            <div><span class="product-tag-inline">🔴 Perm Spoofer</span></div>
+            <div class="purchase-price-row"><span class="purchase-price" id="perm-price">$14.99</span><span class="purchase-stock">18 in stock</span></div>
+            <div class="variant-label">Variant</div>
+            <div class="variants">
+              <label class="variant-option selected" data-price="$14.99"><input type="radio" name="perm-variant" checked /><div class="variant-inner"><div><span class="variant-name">One Time</span><span class="variant-stock accent">18 in stock</span></div><span class="variant-price">$14.99</span></div></label>
+              <label class="variant-option" data-price="$24.99"><input type="radio" name="perm-variant" /><div class="variant-inner"><div><span class="variant-name">Lifetime</span><span class="variant-stock accent">18 in stock</span></div><span class="variant-price">$24.99</span></div></label>
+            </div>
+            <div class="qty-row"><span class="qty-label">Quantity</span><div class="qty-control"><button class="qty-btn" onclick="changeQty('perm-qty',-1)">−</button><span class="qty-val" id="perm-qty">1</span><button class="qty-btn" onclick="changeQty('perm-qty',1)">+</button></div></div>
+            <div class="purchase-btns">
+              <button class="btn btn-primary purchase-add" onclick="addToCart(this)">Add to Cart <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></button>
+              <button class="btn btn-ghost purchase-now">Buy Now »</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></main>
+    <footer class="footer"><div class="container"><div class="footer-top"><div class="footer-brand"><img src="https://cdn.corenexis.com/f/lGQd3SGQ2DQ.png" alt="VGK Logo" class="logo-img" /><span class="logo-text">VGK Services</span></div><p class="footer-desc">VGK Services delivers digital products the moment your payment clears.</p></div><div class="footer-bottom"><span>© 2026 VGK Services. All rights reserved.</span><div class="footer-links"><a href="#">Terms</a><a href="#">Privacy</a></div></div></div></footer>
+  </div><!-- end view-perm -->
+
+  <!-- ========================================================
+       VIEW: EMULATOR
+       ======================================================== -->
+  <div class="view" id="view-emulator">
+    <div class="breadcrumb-bar"><div class="container"><nav class="breadcrumb"><a onclick="showView('home')">Home</a><span class="bc-sep">›</span><a onclick="showView('home');scrollToSection('products')">Products</a><span class="bc-sep">›</span><span class="bc-current">Emulator</span></nav></div></div>
+    <main class="product-page"><div class="container">
+      <h1 class="product-page-title">Emulator</h1>
+      <div class="product-layout">
+        <div class="product-left">
+          <div class="product-main-img"><img src="https://cdn.corenexis.com/f/Md7RbDSHk0v.png" alt="Emulator" /></div>
+          <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab(this,'emu-description')">Description</button>
+            <button class="tab-btn" onclick="switchTab(this,'emu-reviews')">Reviews</button>
+          </div>
+          <div class="tab-content" id="emu-description">
+            <h3>About VGK Emulator</h3>
+            <p>VGK Emulator — Private Emulator</p>
+            <p>Private tool – only 10 slots total. 100% Undetected.<br/>Works on Windows 10 &amp; 11, any motherboard.<br/>One click Step. That's it.</p>
+            <br/>
+            <p>Run once → click → Vanguard is gone.<br/>All bans removed instantly (HWID bans, kernel bans, everything)<br/>No Vanguard loads when you play Valorant<br/>No anticheat at all – cheat freely</p>
+            <br/>
+            <ul class="feature-list">
+              <li>✔ 100% Undetected</li>
+              <li>✔ Works on all motherboards</li>
+              <li>✔ Windows 10 &amp; 11 compatible</li>
+              <li>✔ Instant delivery after payment</li>
+              <li>✔ 24/7 Support</li>
+            </ul>
+          </div>
+          <div class="tab-content hidden" id="emu-reviews">
+            <div class="review-list">
+              <div class="review-card"><div class="review-header"><span class="stars-sm">★★★★★</span><span class="verified">✔ Verified</span><span class="review-date">Aug 08, 2026</span></div><p class="review-text">Automatic feedback after 7 days.</p><div class="review-product"><span class="product-dot"></span> Emulator (Lifetime)</div></div>
+              <div class="review-card"><div class="review-header"><span class="stars-sm">★★★★★</span><span class="verified">✔ Verified</span><span class="review-date">Aug 08, 2026</span></div><p class="review-text">Automatic feedback after 7 days.</p><div class="review-product"><span class="product-dot"></span> Emulator (Lifetime)</div></div>
+              <div class="review-card"><div class="review-header"><span class="stars-sm">★★★★★</span><span class="verified">✔ Verified</span><span class="review-date">Aug 07, 2026</span></div><p class="review-text">Automatic feedback after 7 days.</p><div class="review-product"><span class="product-dot"></span> Emulator (Lifetime)</div></div>
+              <div class="review-card"><div class="review-header"><span class="stars-sm">★★★★★</span><span class="verified">✔ Verified</span><span class="review-date">Aug 07, 2026</span></div><p class="review-text">Automatic feedback after 7 days.</p><div class="review-product"><span class="product-dot"></span> Emulator (Lifetime)</div></div>
+              <div class="review-card"><div class="review-header"><span class="stars-sm">★★★★★</span><span class="verified">✔ Verified</span><span class="review-date">Aug 07, 2026</span></div><p class="review-text">Automatic feedback after 7 days.</p><div class="review-product"><span class="product-dot"></span> Emulator (Lifetime)</div></div>
+              <div class="review-card"><div class="review-header"><span class="stars-sm">★★★★★</span><span class="verified">✔ Verified</span><span class="review-date">Aug 06, 2026</span></div><p class="review-text">Automatic feedback after 7 days.</p><div class="review-product"><span class="product-dot"></span> Emulator (Lifetime)</div></div>
+              <div class="review-card"><div class="review-header"><span class="stars-sm">★★★★★</span><span class="verified">✔ Verified</span><span class="review-date">Aug 06, 2026</span></div><p class="review-text">Automatic feedback after 7 days.</p><div class="review-product"><span class="product-dot"></span> Emulator (Lifetime)</div></div>
+              <div class="review-card"><div class="review-header"><span class="stars-sm">★★★★★</span><span class="verified">✔ Verified</span><span class="review-date">Aug 05, 2026</span></div><p class="review-text">Automatic feedback after 7 days.</p><div class="review-product"><span class="product-dot"></span> Emulator (Lifetime)</div></div>
+              <div class="review-card"><div class="review-header"><span class="stars-sm">★★★★★</span><span class="verified">✔ Verified</span><span class="review-date">Aug 05, 2026</span></div><p class="review-text">Automatic feedback after 7 days.</p><div class="review-product"><span class="product-dot"></span> Emulator (Lifetime)</div></div>
+              <div class="review-card"><div class="review-header"><span class="stars-sm">★★★★★</span><span class="verified">✔ Verified</span><span class="review-date">Aug 04, 2026</span></div><p class="review-text">Automatic feedback after 7 days.</p><div class="review-product"><span class="product-dot"></span> Emulator (Lifetime)</div></div>
+              <div class="review-card"><div class="review-header"><span class="stars-sm">★★★★★</span><span class="verified">✔ Verified</span><span class="review-date">Aug 06, 2026</span></div><p class="review-text">Automatic feedback after 7 days.</p><div class="review-product"><span class="product-dot"></span> Emulator (1 Day)</div></div>
+              <div class="review-card"><div class="review-header"><span class="stars-sm">★★★★★</span><span class="verified">✔ Verified</span><span class="review-date">Aug 04, 2026</span></div><p class="review-text">Automatic feedback after 7 days.</p><div class="review-product"><span class="product-dot"></span> Emulator (1 Day)</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="product-right">
+          <div class="purchase-box">
+            <div><span class="product-tag-inline">🔴 Emulator</span></div>
+            <div class="purchase-price-row"><span class="purchase-price" id="emu-price">$19.99</span><span class="purchase-stock">6 in stock</span></div>
+            <div class="variant-label">Variant</div>
+            <div class="variants">
+              <label class="variant-option selected" data-price="$19.99"><input type="radio" name="emu-variant" checked /><div class="variant-inner"><div><span class="variant-name">7 Days</span><span class="variant-stock accent">6 in stock</span></div><span class="variant-price">$19.99</span></div></label>
+              <label class="variant-option" data-price="$39.99"><input type="radio" name="emu-variant" /><div class="variant-inner"><div><span class="variant-name">30 Days</span><span class="variant-stock accent">20 in stock</span></div><span class="variant-price">$39.99</span></div></label>
+              <label class="variant-option" data-price="$59.99"><input type="radio" name="emu-variant" /><div class="variant-inner"><div><span class="variant-name">Lifetime</span><span class="variant-stock accent">2 in stock</span></div><span class="variant-price">$59.99</span></div></label>
+            </div>
+            <div class="qty-row"><span class="qty-label">Quantity</span><div class="qty-control"><button class="qty-btn" onclick="changeQty('emu-qty',-1)">−</button><span class="qty-val" id="emu-qty">1</span><button class="qty-btn" onclick="changeQty('emu-qty',1)">+</button></div></div>
+            <div class="purchase-btns">
+              <button class="btn btn-primary purchase-add" onclick="emuBuyNow()">Add to Cart <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></button>
+              <button class="btn btn-ghost purchase-now" onclick="emuBuyNow()">Buy Now »</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></main>
+    <footer class="footer"><div class="container"><div class="footer-top"><div class="footer-brand"><img src="https://cdn.corenexis.com/f/lGQd3SGQ2DQ.png" alt="VGK Logo" class="logo-img" /><span class="logo-text">VGK Services</span></div><p class="footer-desc">VGK Services delivers digital products the moment your payment clears.</p></div><div class="footer-bottom"><span>© 2026 VGK Services. All rights reserved.</span><div class="footer-links"><a href="#">Terms</a><a href="#">Privacy</a></div></div></div></footer>
+  </div><!-- end view-emulator -->
+
+<script>
+// ============================================================
+//  EMU BUY NOW — redirige selon variante sélectionnée
+// ============================================================
+function emuBuyNow() {
+  const selected = document.querySelector('#view-emulator .variant-option.selected .variant-name');
+  if (!selected) return;
+  const name = selected.textContent.trim();
+  const links = {
+    '7 Days':   'https://account100legit.mysellauth.com/checkout/e54981a0d6389-0000014791307',
+    '30 Days':  'https://account100legit.mysellauth.com/checkout/5d294ada3fdde-0000014791329',
+    'Lifetime': 'https://account100legit.mysellauth.com/checkout/6a6f64f2934a9-0000014791335',
+  };
+  const url = links[name];
+  if (url) window.open(url, '_blank');
+}
+
+
+function showView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (name === 'home') initStars();
+}
+
+function scrollToSection(id) {
+  setTimeout(() => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }, 50);
+}
+
+// ============================================================
+//  CARD CLICK ANIMATION
+// ============================================================
+function cardClick(card, view) {
+  card.classList.add('clicking');
+  setTimeout(() => { showView(view); }, 350);
+}
+
+// ============================================================
+//  TABS
+// ============================================================
+function switchTab(btn, contentId) {
+  const parent = btn.closest('.product-left');
+  parent.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  parent.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+  btn.classList.add('active');
+  document.getElementById(contentId).classList.remove('hidden');
+}
+
+// ============================================================
+//  VARIANTS
+// ============================================================
+document.addEventListener('click', e => {
+  const opt = e.target.closest('.variant-option');
+  if (!opt) return;
+  const box = opt.closest('.purchase-box');
+  box.querySelectorAll('.variant-option').forEach(o => o.classList.remove('selected'));
+  opt.classList.add('selected');
+  // update price display
+  const priceEl = box.querySelector('.purchase-price');
+  if (priceEl && opt.dataset.price) priceEl.textContent = opt.dataset.price;
+});
+
+// ============================================================
+//  QUANTITY
+// ============================================================
+function changeQty(id, dir) {
+  const el = document.getElementById(id);
+  let v = parseInt(el.textContent) + dir;
+  if (v < 1) v = 1;
+  el.textContent = v;
+}
+
+// ============================================================
+//  ADD TO CART
+// ============================================================
+function addToCart(btn) {
+  const orig = btn.innerHTML;
+  btn.innerHTML = '✔ Added!';
+  btn.style.background = '#2ecc71';
+  const count = document.querySelector('.cart-count');
+  count.textContent = parseInt(count.textContent) + 1;
+  count.style.transform = 'scale(1.5)';
+  setTimeout(() => { count.style.transform = 'scale(1)'; btn.innerHTML = orig; btn.style.background = ''; }, 1500);
+}
+
+// ============================================================
+//  THEME
+// ============================================================
+const themeBtn = document.getElementById('themeBtn');
+let isDark = true;
+const sunIcon = `<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>`;
+const moonIcon = `<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+themeBtn.addEventListener('click', () => { isDark = !isDark; document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light'); themeBtn.innerHTML = isDark ? sunIcon : moonIcon; });
+
+// ============================================================
+//  SEARCH
+// ============================================================
+document.getElementById('searchBtn').addEventListener('click', () => {
+  const bar = document.getElementById('searchBar');
+  bar.classList.toggle('open');
+  if (bar.classList.contains('open')) bar.querySelector('input').focus();
+});
+
+// ============================================================
+//  HAMBURGER
+// ============================================================
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+// ============================================================
+//  FAQ
+// ============================================================
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.faq-question');
+  if (!btn) return;
+  const isOpen = btn.getAttribute('aria-expanded') === 'true';
+  document.querySelectorAll('.faq-question').forEach(b => { b.setAttribute('aria-expanded','false'); b.nextElementSibling.classList.remove('open'); });
+  if (!isOpen) { btn.setAttribute('aria-expanded','true'); btn.nextElementSibling.classList.add('open'); }
+});
+
+// ============================================================
+//  STARS CANVAS
+// ============================================================
+function initStars() {
+  const canvas = document.getElementById('starsCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let stars = [], shooting = [], af;
+
+  function resize() { canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; }
+
+  function makeStars() {
+    stars = [];
+    for (let i = 0; i < 160; i++) stars.push({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, r: Math.random()*1.4+0.2, a: Math.random(), da: (Math.random()>0.5?1:-1)*0.004, spd: Math.random()*0.25+0.05 });
+  }
+
+  function spawn() { if (Math.random()>0.4) shooting.push({ x: Math.random()*canvas.width*0.8, y: Math.random()*canvas.height*0.4, len: Math.random()*120+60, spd: Math.random()*6+4, angle: Math.PI/4+(Math.random()-0.5)*0.3, p: 0 }); }
+
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for (const s of stars) {
+      s.a += s.da; if (s.a<=0.1||s.a>=1) s.da*=-1;
+      s.y -= s.spd; if (s.y<-2) s.y=canvas.height+2;
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fillStyle=`rgba(255,255,255,${s.a})`; ctx.fill();
+    }
+    for (let i=shooting.length-1;i>=0;i--) {
+      const ss=shooting[i]; ss.p+=ss.spd;
+      const alpha=Math.max(0,1-ss.p/ss.len);
+      const x2=ss.x+Math.cos(ss.angle)*ss.p, y2=ss.y+Math.sin(ss.angle)*ss.p;
+      const x1=ss.x+Math.cos(ss.angle)*Math.max(0,ss.p-80), y1=ss.y+Math.sin(ss.angle)*Math.max(0,ss.p-80);
+      const g=ctx.createLinearGradient(x1,y1,x2,y2);
+      g.addColorStop(0,'rgba(255,255,255,0)'); g.addColorStop(1,`rgba(255,80,80,${alpha})`);
+      ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.strokeStyle=g; ctx.lineWidth=1.5; ctx.stroke();
+      if (ss.p>ss.len+80) shooting.splice(i,1);
+    }
+    af=requestAnimationFrame(draw);
+  }
+
+  cancelAnimationFrame(af);
+  resize(); makeStars(); draw();
+  setInterval(spawn, 3000);
+  window.addEventListener('resize', () => { cancelAnimationFrame(af); resize(); makeStars(); draw(); });
+}
+
+// Scroll spy pour nav
+document.addEventListener('scroll', () => {
+  if (!document.getElementById('view-home').classList.contains('active')) return;
+  ['products','reviews','faq'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.top < 200 && rect.bottom > 0) {
+      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+      const link = document.querySelector(`.nav-links a[onclick*="${id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+});
+
+// Init
+initStars();
+</script>
+</body>
+</html>
